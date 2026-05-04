@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NoteGuard AI</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">NG</span>
+          <div>
+            <h1>NoteGuard AI</h1>
+            <p>Currency note authenticity screener</p>
+          </div>
+        </div>
+        <span class="mode-pill">Local image analysis</span>
+      </header>
+
+      <section class="workspace" aria-label="Currency note analysis workspace">
+        <aside class="control-panel">
+          <div class="field-group">
+            <label for="currency">Currency</label>
+            <select id="currency">
+              <option value="auto">Auto / mixed notes</option>
+              <option value="inr">INR notes</option>
+              <option value="usd">USD notes</option>
+              <option value="eur">EUR notes</option>
+            </select>
+          </div>
+
+          <button class="upload-zone" id="dropZone" type="button">
+            <span class="upload-icon" aria-hidden="true"></span>
+            <span class="upload-title">Choose note photo</span>
+            <span class="upload-subtitle">JPG, PNG, or camera image</span>
+          </button>
+          <input id="fileInput" class="sr-only" type="file" accept="image/*" capture="environment" />
+
+          <div class="camera-actions">
+            <button class="secondary-button" id="sampleButton" type="button">Try demo sample</button>
+            <button class="secondary-button" id="resetButton" type="button" disabled>Clear</button>
+          </div>
+
+          <p class="disclaimer">
+            Screening aid only. Final currency authentication should be done with official security checks or a bank.
+          </p>
+        </aside>
+
+        <section class="preview-panel" aria-label="Uploaded note preview">
+          <div class="preview-toolbar">
+            <span id="imageName">No image selected</span>
+            <span id="imageSize">Waiting</span>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="previewCanvas" width="900" height="560"></canvas>
+            <div class="empty-state" id="emptyState">
+              <div class="sample-note" aria-hidden="true">
+                <span></span>
+                <strong></strong>
+                <i></i>
+              </div>
+              <p>Upload a clear photo of one currency note.</p>
+            </div>
+          </div>
+        </section>
+
+        <aside class="result-panel" aria-label="Authenticity result">
+          <div class="verdict-block" id="verdictBlock">
+            <span class="verdict-kicker">Result</span>
+            <h2 id="verdictText">Ready to scan</h2>
+            <p id="verdictDetail">The result will appear after a photo is analyzed.</p>
+          </div>
+
+          <div class="score-block">
+            <div class="score-ring" aria-label="Authenticity score">
+              <svg viewBox="0 0 120 120" role="img" aria-hidden="true">
+                <circle class="ring-track" cx="60" cy="60" r="49"></circle>
+                <circle class="ring-value" id="scoreRing" cx="60" cy="60" r="49"></circle>
+              </svg>
+              <span id="scoreValue">--</span>
+            </div>
+            <div>
+              <h3>Confidence</h3>
+              <p id="confidenceText">No scan yet</p>
+            </div>
+          </div>
+
+          <div class="metric-list" id="metricList"></div>
+
+          <div class="findings">
+            <h3>Signals</h3>
+            <ul id="findingsList">
+              <li>Waiting for an image.</li>
+            </ul>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
